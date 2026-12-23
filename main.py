@@ -16,6 +16,11 @@ LINE = (
 
 
 def main() -> None:
+    # Competition limit: the excuse must be a single line of at most
+    # 200 characters. Fail loudly here rather than writing an entry
+    # the judges would reject.
+    assert 1 <= len(LINE) <= 200, f"line must be 1-200 chars, got {len(LINE)}"
+    assert "\n" not in LINE, "line must be a single line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
